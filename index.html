@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información Médica de Emergencia</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --accent-red: #dc2626;
+            --primary-blue: #2563eb;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            height: fit-content;
+        }
+
+        /* Encabezado */
+        .header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .patient-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        /* Datos Generales */
+        .grid-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background-color: var(--bg-color);
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-card.full-width {
+            grid-column: span 2;
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .info-value.subtext {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Secciones genericas */
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Contactos */
+        .contacts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .contact-btn:active {
+            background-color: #f3f4f6;
+            border-color: var(--primary-blue);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .contact-phone {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .call-icon {
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <span class="alert-badge">Información Médica</span>
+            <h1 class="patient-name">Noelva del Carmen<br>Serna Gómez</h1>
+        </div>
+
+        <!-- Datos Vitales Rápidos -->
+        <div class="grid-info">
+            <div class="info-card">
+                <div class="info-label">Tipo de Sangre</div>
+                <div class="info-value" style="color: var(--accent-red);">RH O+</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">EPS</div>
+                <div class="info-value">Sanitas</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Cédula de Ciudadanía</div>
+                <div class="info-value subtext">29.447.881</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Fecha de Nacimiento</div>
+                <div class="info-value subtext">09 / Nov / 1960</div>
+            </div>
+        </div>
+
+        <!-- Contactos de Emergencia -->
+        <div class="section-title">Contactos de Emergencia</div>
+        <div class="contacts-list">
+            
+            <a href="tel:3117564788" class="contact-btn">
+                <div class="contact-info">
+                    <span class="contact-name">Sindy Ramírez</span>
+                    <span class="contact-phone">311 756 4788</span>
+                </div>
+                <span class="call-icon">Llamar</span>
+            </a>
+
+            <a href="tel:3104257196" class="contact-btn">
+                <div class="contact-info">
+                    <span class="contact-name">Dagoberto Ramírez</span>
+                    <span class="contact-phone">310 425 7196</span>
+                </div>
+                <span class="call-icon">Llamar</span>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
